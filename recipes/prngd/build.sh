@@ -1,16 +1,18 @@
 PKG_CODE="SSTprngd"
 VERSION="0.9.29"
-URL="https://github.com/Sunstorm-Project/prngd/archive/refs/tags/v0.9.29.tar.gz"
-SHA256=""
+SOURCE_COMMIT="8e851ac35e93ddbce19f005906ec52df8e33d35b"
+URL="https://github.com/Sunstorm-Project/prngd/archive/${SOURCE_COMMIT}.tar.gz"
+SHA256="6e9c776ff22b992977300e89c7aafb1698161180ab3d6217407c5fcf42374a46"
 
 build_prngd() {
     banner "Building: prngd ${VERSION}"
     local dest="${STAGING}/prngd"
-    rm -rf "$dest" "${WORK}/prngd-${VERSION}"
+    rm -rf "$dest" "${WORK}/prngd-${SOURCE_COMMIT}"
 
-    download "${URL}" "${SOURCES}/prngd-${VERSION}.tar.gz"
-    cd "$WORK" && tar xf "${SOURCES}/prngd-${VERSION}.tar.gz"
-    cd "${WORK}/prngd-${VERSION}"
+    download "${URL}" "${SOURCES}/prngd-${SOURCE_COMMIT}.tar.gz"
+    verify_sha256 "${SOURCES}/prngd-${SOURCE_COMMIT}.tar.gz" "${SHA256}"
+    cd "$WORK" && tar xf "${SOURCES}/prngd-${SOURCE_COMMIT}.tar.gz"
+    cd "${WORK}/prngd-${SOURCE_COMMIT}"
 
     # prngd has no configure; build via make with overrides (like bzip2).
     # CPPFLAGS folded into CFLAGS because make has no separate CPPFLAGS concept.
