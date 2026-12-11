@@ -1,7 +1,7 @@
 PKG="SSTprngd"
 NAME="prngd - Pseudo Random Number Generator Daemon"
 ARCH="sparc"
-VERSION="0.9.29,REV=1"
+VERSION="0.9.29-1"
 CATEGORY="system"
 VENDOR="Sunstorm Project"
 BASEDIR="/opt/sst"
